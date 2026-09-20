@@ -2,26 +2,27 @@ export const portfolioData = {
   personal: {
     name: "Elayaraja G",
     alias: "Elayaraja",
-    role: "Computer Science Student & AI-Assisted Developer",
+    role: "B.Tech CSE (Applied AI) Student | Developer",
     location: "Tamil Nadu, India",
     email: "elayarajag643@gmail.com",
+    phone: "+91 93441 80446",
     github: "https://github.com/darkvex-x",
     linkedin: "https://www.linkedin.com/in/elayaraja-g",
     resume: "/resume.pdf", // Placeholder
     tagline: "I learn by building. I enjoy thinking about how applications should look, behave, and work.",
-    about: "I am a second-year Computer Science student at Takshashila University through the Kalvium program. I am passionate about software development and I enjoy both frontend and backend development. My current focus is on improving my programming and problem-solving skills, and exploring how AI can be integrated into useful applications. I believe the best way to learn is by creating real, practical applications."
+    about: "Applied AI-focused Computer Science student interested in building practical web applications and exploring both frontend and backend development. Enjoys thinking about how applications should look, behave, and work, and uses AI-assisted development tools to accelerate implementation while testing, reviewing, and improving understanding of the underlying concepts. Currently expanding knowledge of backend development, APIs, databases, GenAI, software engineering, and testing."
   },
   skills: {
     programming: ["C++", "Java", "JavaScript"],
-    frontend: ["HTML", "CSS", "React", "Vite", "Tailwind CSS"],
+    frontend: ["HTML", "CSS", "React", "Vite"],
     backend: ["Node.js", "Express.js", "Firebase"],
-    aiAndTools: ["Generative AI", "RAG", "AI-powered applications", "Git", "GitHub", "VS Code", "Cline", "Antigravity"],
-    currentlyLearning: ["Advanced JavaScript", "React", "Backend development", "Node.js and Express", "Databases", "Data structures and algorithms", "Software engineering principles", "Full-stack application development"]
+    aiAndTools: ["Git", "GitHub", "Vercel", "AI coding and development tools"],
+    currentlyLearning: ["Backend Development", "APIs", "Databases", "GenAI", "Software Engineering", "Testing"]
   },
   projects: [
     {
       title: "Digi Moi",
-      description: "A digital Wedding Moi management and receipt system designed to manage events, guest entries, amounts, totals, receipts, and exports.",
+      description: "Digital Event Contribution Management. Designed and built a digital application for managing event contribution records and related workflows, from concept through deployment. Focused on a clean, practical user experience while organizing application data for easier tracking and management. Iterated the application using AI-assisted development, testing key flows for reliability and usability.",
       technologies: ["React", "Vite", "Tailwind CSS", "JavaScript", "Firebase", "LocalStorage"],
       github: "https://github.com/darkvex-x",
       demo: "#",
@@ -35,7 +36,7 @@ export const portfolioData = {
     },
     {
       title: "Logix",
-      description: "A logical-thinking learning application containing logic-based questions, quizzes, results, and explanations for incorrect answers.",
+      description: "Logic Learning Application. Built an interactive web application centered on logical-thinking questions, with a structured question-and-answer learning flow. Designed intuitive navigation and result interactions to keep the learning experience clear and engaging. Refined the application iteratively through AI-assisted development and hands-on testing.",
       technologies: ["React", "Vite", "React Router"],
       github: "https://github.com/darkvex-x",
       demo: "#",
@@ -49,7 +50,7 @@ export const portfolioData = {
     },
     {
       title: "Memory Card Match",
-      description: "A browser-based memory card matching game with 30 levels featuring core game logic development.",
+      description: "Interactive Game. Developed a browser-based memory card matching game featuring 30 progressive levels of increasing difficulty. Implemented card-matching logic and level progression using DOM interactions and event handling. Focused on responsive gameplay and smooth user interaction across devices.",
       technologies: ["HTML", "CSS", "JavaScript"],
       github: "https://github.com/darkvex-x",
       demo: "#",
@@ -63,13 +64,12 @@ export const portfolioData = {
     }
   ],
   workflow: [
-    { phase: "IDEA", description: "Identifying a practical problem or concept to explore." },
-    { phase: "UNDERSTAND", description: "Researching requirements and learning necessary concepts." },
-    { phase: "PLAN", description: "Designing the architecture, UI/UX, and data flow." },
-    { phase: "AI-ASSISTED BUILD", description: "Writing code, utilizing AI tools to accelerate development and learning." },
-    { phase: "TEST", description: "Ensuring functionality, responsiveness, and accessibility." },
-    { phase: "ITERATE", description: "Refining the user experience and code quality based on feedback." },
-    { phase: "DEPLOY", description: "Shipping the project and sharing the learnings." }
+    { phase: "Understand", description: "Researching requirements and learning necessary concepts." },
+    { phase: "Plan", description: "Designing the architecture, UI/UX, and data flow." },
+    { phase: "AI-Assisted Build", description: "Writing code, utilizing AI tools to accelerate development and learning." },
+    { phase: "Test", description: "Ensuring functionality, responsiveness, and accessibility." },
+    { phase: "Iterate", description: "Refining the user experience and code quality based on feedback." },
+    { phase: "Deploy", description: "Shipping the project and sharing the learnings." }
   ],
   journey: [
     { year: "Current", title: "2nd Year Computer Science", description: "Kalvium program at Takshashila University. Actively learning full-stack development and AI." },
