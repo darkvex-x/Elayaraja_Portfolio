@@ -34,7 +34,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
       <div className="h-48 bg-neutral-950 border-b border-neutral-800 relative overflow-hidden flex items-center justify-center">
         <div className="absolute inset-0 bg-gradient-to-br from-neutral-800/20 to-transparent opacity-50 group-hover:opacity-100 transition-opacity" />
         <h3 className="text-neutral-700 font-mono tracking-widest uppercase text-sm z-10 group-hover:text-neutral-500 transition-colors">
-          [ {project.title} ]
+          {project.title}
         </h3>
       </div>
 

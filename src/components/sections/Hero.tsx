@@ -18,7 +18,7 @@ export const Hero = () => {
             rotate: [0, 90, 0]
           }}
           transition={{
-            duration: 20,
+            duration: 10,
             repeat: Infinity,
             ease: "linear"
           }}
