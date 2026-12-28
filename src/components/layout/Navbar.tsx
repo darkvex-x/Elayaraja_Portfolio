@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useState, useEffect, useCallback } from "react";
+import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { portfolioData } from "../../data/portfolio";
 
@@ -10,87 +10,115 @@ interface NavLink {
   href: string;
 }
 
+const navLinks: NavLink[] = [
+  { name: "About", href: "#about" },
+  { name: "Skills", href: "#skills" },
+  { name: "Projects", href: "#projects" },
+  { name: "Workflow", href: "#workflow" },
+  { name: "Journey", href: "#journey" },
+  { name: "Contact", href: "#contact" },
+];
+
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>("#hero");
-  const scrollYRef = useRef(0);
+  const [activeSection, setActiveSection] = useState<string>("");
 
-  const navLinks: NavLink[] = [
-    { name: "About", href: "#about" },
-    { name: "Skills", href: "#skills" },
-    { name: "Projects", href: "#projects" },
-    { name: "Workflow", href: "#workflow" },
-    { name: "Journey", href: "#journey" },
-    { name: "Contact", href: "#contact" },
-  ];
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   const handleScroll = useCallback(() => {
     const y = window.scrollY;
     setIsScrolled(y > 20);
-    scrollYRef.current = y;
 
-    // Scroll spy: find which section is currently in view
-    const headerOffset = 80;
-    const sections = navLinks.map((link) => {
-      const el = document.querySelector(link.href);
-      if (!el) return null;
-      const rect = el.getBoundingClientRect();
-      return { ...link, top: rect.top + window.pageYOffset - headerOffset, bottom: rect.bottom + window.pageYOffset - headerOffset };
-    }).filter(Boolean) as Array<NavLink & { top: number; bottom: number }>;
+    // If near the bottom of the page, highlight Contact
+    if (window.innerHeight + y >= document.documentElement.scrollHeight - 80) {
+      setActiveSection("#contact");
+      return;
+    }
 
-    const active = sections.find((s) => y >= s.top && y < s.bottom);
-    if (active) setActiveSection(active.href);
+    if (y < 200) {
+      setActiveSection("");
+      return;
+    }
+
+    const offset = 140;
+    let current = "";
+    for (const link of navLinks) {
+      const el = document.querySelector(link.href) as HTMLElement | null;
+      if (el && y + offset >= el.offsetTop) {
+        current = link.href;
+      }
+    }
+    setActiveSection(current);
   }, []);
 
   useEffect(() => {
     window.addEventListener("scroll", handleScroll, { passive: true });
-    // Run once on mount to set initial active section
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, [handleScroll]);
 
-  const scrollProgress = Math.min((scrollYRef.current / 1500) * 100, 100);
-
   return (
     <>
       {/* Scroll progress bar */}
-      <div
-        className="fixed top-0 left-0 h-1 bg-accent z-[60] transition-all duration-300"
-        style={{ width: `${scrollProgress}%` }}
-      ></div>
+      <motion.div
+        aria-hidden="true"
+        className="fixed top-0 left-0 right-0 h-[2px] bg-accent origin-left z-[60] shadow-[0_0_10px_rgba(0,255,204,0.6)]"
+        style={{ scaleX }}
+      />
 
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled ? "bg-black/70 backdrop-blur-md border-b border-neutral-900" : "bg-transparent"
+          isScrolled
+            ? "bg-black/75 backdrop-blur-md border-b border-neutral-900/90"
+            : "bg-transparent"
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <a
-            href="#"
-            className="text-xl font-bold tracking-tight text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+            href="#hero"
+            className="text-xl font-bold tracking-tight text-white hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded flex items-center gap-2"
           >
+            <span className="inline-block w-2 h-2 rounded-full bg-accent shadow-[0_0_8px_rgba(0,255,204,0.8)]" />
             {portfolioData.personal.name}
           </a>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className={`text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded px-2 py-1 ${
-                  activeSection === link.href
-                    ? "text-accent"
-                    : "text-neutral-400 hover:text-white"
-                }`}
-              >
-                {link.name}
-              </a>
-            ))}
+          <nav className="hidden md:flex items-center gap-6" aria-label="Primary">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.href;
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  aria-current={isActive ? "true" : undefined}
+                  className={`relative text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded px-2 py-1 ${
+                    isActive
+                      ? "text-accent"
+                      : "text-neutral-400 hover:text-white"
+                  }`}
+                >
+                  {link.name}
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      className="absolute left-2 right-2 -bottom-0.5 h-[2px] bg-accent rounded-full"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    />
+                  )}
+                </a>
+              );
+            })}
             <a
               href={portfolioData.personal.resume}
-              className="text-sm font-medium text-black bg-white hover:bg-neutral-200 transition-colors px-4 py-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              target="_blank"
+              rel="noreferrer"
+              className="text-sm font-medium text-accent border border-accent/40 bg-accent-surface hover:bg-accent hover:text-black transition-all px-4 py-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               Resume
             </a>
@@ -98,9 +126,10 @@ export const Navbar = () => {
 
           {/* Mobile Toggle */}
           <button
-            className="md:hidden text-neutral-400 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500 rounded"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle mobile menu"
+            type="button"
+            className="md:hidden text-neutral-400 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded p-1"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label={mobileMenuOpen ? "Close mobile menu" : "Open mobile menu"}
             aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -114,16 +143,18 @@ export const Navbar = () => {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="md:hidden bg-neutral-950 border-b border-neutral-900 overflow-hidden"
+              className="md:hidden bg-neutral-950/95 backdrop-blur-lg border-b border-neutral-900 overflow-hidden"
             >
-              <div className="px-6 py-4 flex flex-col gap-4">
+              <nav className="px-6 py-4 flex flex-col gap-3" aria-label="Mobile">
                 {navLinks.map((link) => (
                   <a
                     key={link.name}
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`text-base font-medium transition-colors ${
-                      activeSection === link.href ? "text-accent" : "text-neutral-300 hover:text-white"
+                    className={`text-base font-medium transition-colors py-1 ${
+                      activeSection === link.href
+                        ? "text-accent"
+                        : "text-neutral-300 hover:text-white"
                     }`}
                   >
                     {link.name}
@@ -131,11 +162,14 @@ export const Navbar = () => {
                 ))}
                 <a
                   href={portfolioData.personal.resume}
-                  className="text-base font-medium text-black bg-white text-center py-2 rounded-md mt-2"
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-base font-medium text-black bg-accent hover:opacity-90 text-center py-2.5 rounded-md mt-2 transition-opacity"
                 >
                   Resume
                 </a>
-              </div>
+              </nav>
             </motion.div>
           )}
         </AnimatePresence>

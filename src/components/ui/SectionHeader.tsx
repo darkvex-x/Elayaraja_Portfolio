@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React from "react";
+import { motion } from "framer-motion";
 
 interface SectionHeaderProps {
   title: string;
@@ -7,7 +7,11 @@ interface SectionHeaderProps {
   number?: string;
 }
 
-export const SectionHeader: React.FC<SectionHeaderProps> = ({ title, subtitle, number }) => {
+export const SectionHeader: React.FC<SectionHeaderProps> = ({
+  title,
+  subtitle,
+  number,
+}) => {
   return (
     <div className="mb-12 md:mb-20">
       <motion.div
@@ -18,16 +22,16 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({ title, subtitle, n
         className="flex items-center gap-4 mb-4"
       >
         {number && (
-          <span className="text-neutral-500 font-mono text-sm md:text-base">
+          <span className="text-accent font-mono text-sm md:text-base font-medium">
             {number}.
           </span>
         )}
         <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white">
           {title}
         </h2>
-        <div className="h-px bg-neutral-800 flex-grow ml-4 max-w-xs" />
+        <div className="h-px bg-gradient-to-r from-neutral-700 to-transparent flex-grow ml-4 max-w-xs" />
       </motion.div>
-      
+
       {subtitle && (
         <motion.p
           initial={{ opacity: 0, y: 20 }}

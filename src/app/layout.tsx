@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "../components/layout/Navbar";
 import { Footer } from "../components/layout/Footer";
+import { CursorGlow } from "../components/ui/CursorGlow";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -40,7 +41,13 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 },
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
   openGraph: {
     type: "website",
@@ -50,31 +57,17 @@ export const metadata: Metadata = {
     description:
       "Portfolio of Elayaraja G, a Computer Science Student & AI-Assisted Developer.",
     siteName: "Elayaraja G Portfolio",
-    images: [
-      {
-        url: "/opengraph-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Elayaraja G — Developer Portfolio",
-        type: "image/png",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Elayaraja G — Developer Portfolio",
     description:
       "Portfolio of Elayaraja G, a Computer Science Student & AI-Assisted Developer.",
-    images: ["/opengraph-image.png"],
-    creator: "@darkvex_x",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
-  ],
+  themeColor: "#0a0a0a",
   colorScheme: "dark",
 };
 
@@ -85,9 +78,18 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${inter.variable} ${jetbrains.variable} font-sans antialiased flex flex-col min-h-screen`}>
+      <body
+        className={`${inter.variable} ${jetbrains.variable} font-sans antialiased flex flex-col min-h-screen bg-[#0a0a0a] text-[#ededed]`}
+      >
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-md focus:bg-accent focus:text-black focus:font-medium"
+        >
+          Skip to content
+        </a>
+        <CursorGlow />
         <Navbar />
-        <main className="flex-grow flex flex-col">
+        <main id="main-content" className="flex-grow flex flex-col">
           {children}
         </main>
         <Footer />

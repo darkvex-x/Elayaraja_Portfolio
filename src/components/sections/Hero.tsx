@@ -1,74 +1,347 @@
 "use client";
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import { portfolioData } from '../../data/portfolio';
-import { Button } from '../ui/Button';
-import { TextReveal } from '../ui/TextReveal';
+import React, { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { portfolioData } from "../../data/portfolio";
+import { Button } from "../ui/Button";
+import { ArrowRight, ChevronDown, Code2, Sparkles } from "lucide-react";
+
+const roles = [
+  "practical web applications",
+  "clean frontend interfaces",
+  "AI-assisted software workflows",
+  "interactive learning tools",
+];
+
+const terminalLines = [
+  { type: "cmd", text: "whoami" },
+  { type: "out", text: "elayaraja.g" },
+  { type: "cmd", text: "cat profile.json" },
+  { type: "json-key", key: "role", value: '"B.Tech CSE (Applied AI)"' },
+  { type: "json-key", key: "location", value: '"Tamil Nadu, India"' },
+  { type: "json-key", key: "stack", value: '["React", "Next.js", "Firebase"]' },
+  { type: "json-key", key: "status", value: '"Building & learning daily"' },
+];
 
 export const Hero = () => {
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [visibleLines, setVisibleLines] = useState(0);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  // Rotate tagline phrase every 3.2s
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % roles.length);
+    }, 3200);
+    return () => clearInterval(timer);
+  }, []);
+
+  // Type-in reveal for terminal panel
+  useEffect(() => {
+    if (visibleLines >= terminalLines.length) return;
+    const timeout = setTimeout(() => {
+      setVisibleLines((prev) => prev + 1);
+    }, 260);
+    return () => clearTimeout(timeout);
+  }, [visibleLines]);
+
+  // Mouse-reactive parallax canvas starfield (respects prefers-reduced-motion)
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    let width = 0;
+    let height = 0;
+    let rafId = 0;
+    const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+
+    type Star = {
+      baseX: number;
+      baseY: number;
+      depth: number;
+      size: number;
+      alpha: number;
+      dir: number;
+      isMint: boolean;
+    };
+
+    let stars: Star[] = [];
+
+    const initStars = () => {
+      const count = Math.min(120, Math.floor((width * height) / 11000));
+      stars = Array.from({ length: count }, () => ({
+        baseX: Math.random() * width,
+        baseY: Math.random() * height,
+        depth: Math.random() * 0.8 + 0.2,
+        size: Math.random() * 1.6 + 0.4,
+        alpha: Math.random() * 0.55 + 0.15,
+        dir: Math.random() > 0.5 ? 1 : -1,
+        isMint: Math.random() > 0.45,
+      }));
+    };
+
+    const resize = () => {
+      const rect = canvas.parentElement?.getBoundingClientRect();
+      width = canvas.width = rect ? rect.width : window.innerWidth;
+      height = canvas.height = rect ? rect.height : window.innerHeight;
+      initStars();
+    };
+
+    const handleMouseMove = (e: MouseEvent) => {
+      const nx = e.clientX / window.innerWidth - 0.5;
+      const ny = e.clientY / window.innerHeight - 0.5;
+      mouse.tx = nx * 40;
+      mouse.ty = ny * 40;
+    };
+
+    const renderFrame = () => {
+      ctx.clearRect(0, 0, width, height);
+
+      // Smoothly ease parallax offset toward mouse target
+      mouse.x += (mouse.tx - mouse.x) * 0.05;
+      mouse.y += (mouse.ty - mouse.y) * 0.05;
+
+      for (const star of stars) {
+        if (!prefersReducedMotion) {
+          star.alpha += 0.004 * star.dir;
+          if (star.alpha > 0.75 || star.alpha < 0.12) star.dir *= -1;
+        }
+
+        const x = star.baseX + mouse.x * star.depth;
+        const y = star.baseY + mouse.y * star.depth;
+
+        ctx.fillStyle = star.isMint
+          ? `rgba(0, 255, 204, ${star.alpha})`
+          : `rgba(255, 255, 255, ${star.alpha * 0.6})`;
+        ctx.beginPath();
+        ctx.arc(x, y, star.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (!prefersReducedMotion) {
+        rafId = window.requestAnimationFrame(renderFrame);
+      }
+    };
+
+    resize();
+    renderFrame();
+
+    window.addEventListener("resize", resize, { passive: true });
+    if (!prefersReducedMotion) {
+      window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    }
+
+    return () => {
+      window.removeEventListener("resize", resize);
+      window.removeEventListener("mousemove", handleMouseMove);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   return (
-    <section id="hero" className="relative min-h-[90vh] flex items-center pt-20 overflow-hidden">
-      <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-black" />
-        <motion.div
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.3, 0.5, 0.3],
-            rotate: [0, 90, 0]
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "linear"
-          }}
-          className="absolute -top-[50%] -right-[20%] w-[100%] h-[150%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-neutral-800/40 via-transparent to-transparent blur-[100px] rounded-full"
-        />
-      </div>
-      
-      <div className="max-w-7xl mx-auto px-6 relative z-10 w-full">
-        <div className="max-w-3xl">
+    <section
+      id="hero"
+      className="relative min-h-[100svh] flex items-center pt-24 pb-16 overflow-hidden bg-[#0a0a0a] bg-grid"
+    >
+      {/* Parallax starfield canvas */}
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="absolute inset-0 z-0 w-full h-full pointer-events-none"
+      />
+
+      {/* Ambient mint & neutral radial glow */}
+      <motion.div
+        aria-hidden="true"
+        animate={{ scale: [1, 1.12, 1], opacity: [0.22, 0.34, 0.22] }}
+        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute -top-40 -right-40 w-[42rem] h-[42rem] rounded-full bg-[radial-gradient(circle,rgba(0,255,204,0.18)_0%,rgba(0,255,204,0.03)_45%,transparent_70%)] blur-3xl pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0a0a0a] to-transparent pointer-events-none z-[1]"
+      />
+
+      <div className="max-w-7xl mx-auto px-6 relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        {/* Left: Hero copy & CTAs */}
+        <div className="lg:col-span-7">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.45 }}
+            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-accent-border bg-accent-surface mb-7"
           >
-            <p className="text-neutral-400 font-mono text-sm md:text-base mb-6 tracking-widest uppercase">
+            <Code2 className="w-3.5 h-3.5 text-accent" />
+            <span className="text-accent font-mono text-xs md:text-sm tracking-wide">
               {portfolioData.personal.role}
-            </p>
+            </span>
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-white mb-6 leading-[1.1]"
+            transition={{ duration: 0.5, delay: 0.08 }}
+            className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-bold tracking-tighter text-white mb-6 leading-[1.05]"
           >
             Hello, I&apos;m <br />
-            <span className="text-neutral-500">Elayaraja G.</span>
+            <span className="text-gradient">Elayaraja G.</span>
           </motion.h1>
 
-          <TextReveal 
-            text={portfolioData.personal.tagline}
-            delay={0.2}
-            className="text-lg md:text-xl text-neutral-400 max-w-2xl mb-10 leading-relaxed font-light"
-          />
+          <div className="text-lg md:text-2xl text-neutral-400 max-w-xl mb-10 leading-relaxed font-light min-h-[3.5rem] flex items-center flex-wrap gap-x-2">
+            <span>I build</span>
+            <span className="relative inline-block overflow-hidden align-bottom">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={roles[roleIndex]}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -14 }}
+                  transition={{ duration: 0.35, ease: "easeOut" }}
+                  className="inline-block text-white font-normal border-b border-accent/50 pb-0.5"
+                >
+                  {roles[roleIndex]}
+                </motion.span>
+              </AnimatePresence>
+            </span>
+          </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
+            transition={{ duration: 0.5, delay: 0.22 }}
             className="flex flex-wrap gap-4"
           >
-            <Button as="a" href="#projects" variant="primary" size="lg">
+            <Button
+              as="a"
+              href="#projects"
+              variant="primary"
+              size="lg"
+              className="!bg-accent !text-black hover:!opacity-90 shadow-accent group"
+            >
               Explore Projects
+              <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Button>
-            <Button as="a" href={portfolioData.personal.github} target="_blank" rel="noreferrer" variant="outline" size="lg">
+            <Button
+              as="a"
+              href={portfolioData.personal.github}
+              target="_blank"
+              rel="noreferrer"
+              variant="outline"
+              size="lg"
+              className="hover:!border-accent/60 hover:!text-accent"
+            >
               GitHub
             </Button>
           </motion.div>
         </div>
+
+        {/* Right: Interactive Terminal Window */}
+        <motion.div
+          initial={{ opacity: 0, y: 24, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="lg:col-span-5 w-full max-w-md lg:max-w-none mx-auto relative"
+        >
+          {/* Decorative orbit ring behind card */}
+          <div
+            aria-hidden="true"
+            className="hidden sm:block absolute -inset-4 rounded-3xl border border-accent/10 -z-10 rotate-2"
+          />
+
+          <div className="bg-neutral-950/85 border border-neutral-800/90 hover:border-accent/30 transition-colors rounded-2xl overflow-hidden shadow-accent-lg backdrop-blur-md">
+            {/* Terminal header */}
+            <div className="bg-neutral-900/90 px-4 py-3 flex items-center justify-between border-b border-neutral-800">
+              <div className="flex items-center gap-2">
+                <span className="w-3 h-3 rounded-full bg-red-500/70" />
+                <span className="w-3 h-3 rounded-full bg-yellow-500/70" />
+                <span className="w-3 h-3 rounded-full bg-green-500/70" />
+              </div>
+              <span className="text-xs font-mono text-neutral-500">
+                elayaraja@darkvex:~
+              </span>
+              <Sparkles className="w-3.5 h-3.5 text-accent/70" />
+            </div>
+
+            {/* Terminal body */}
+            <div className="p-5 sm:p-6 font-mono text-sm leading-relaxed space-y-2.5 min-h-[260px]">
+              {terminalLines.slice(0, visibleLines).map((line, i) => {
+                if (line.type === "cmd") {
+                  return (
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, x: -6 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      className="flex items-center gap-2 pt-1 first:pt-0"
+                    >
+                      <span className="text-accent select-none">❯</span>
+                      <span className="text-white">{line.text}</span>
+                    </motion.div>
+                  );
+                }
+                if (line.type === "out") {
+                  return (
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      className="text-neutral-300 pl-5"
+                    >
+                      {line.text}
+                    </motion.div>
+                  );
+                }
+                return (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="pl-5 text-xs sm:text-sm"
+                  >
+                    <span className="text-neutral-500">&quot;{line.key}&quot;</span>
+                    <span className="text-neutral-400">: </span>
+                    <span className="text-accent">{line.value}</span>
+                  </motion.div>
+                );
+              })}
+
+              {/* Blinking prompt cursor */}
+              <div className="flex items-center gap-2 pt-2">
+                <span className="text-accent select-none">❯</span>
+                <motion.span
+                  aria-hidden="true"
+                  animate={{ opacity: [1, 0, 1] }}
+                  transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                  className="inline-block w-2.5 h-4 bg-accent"
+                />
+              </div>
+            </div>
+          </div>
+        </motion.div>
       </div>
+
+      {/* Scroll-down indicator */}
+      <motion.a
+        href="#about"
+        aria-label="Scroll to About section"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1, y: [0, 6, 0] }}
+        transition={{
+          opacity: { delay: 0.8, duration: 0.5 },
+          y: { repeat: Infinity, duration: 2.2, ease: "easeInOut" },
+        }}
+        className="hidden md:flex flex-col items-center gap-1.5 absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-neutral-500 hover:text-accent transition-colors"
+      >
+        <span className="text-[11px] font-mono tracking-widest uppercase">
+          Scroll
+        </span>
+        <ChevronDown className="w-4 h-4" />
+      </motion.a>
     </section>
   );
 };

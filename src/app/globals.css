@@ -1,8 +1,12 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 
 @theme inline {
   --font-sans: var(--font-inter);
   --font-mono: var(--font-jetbrains);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-surface: var(--accent-surface);
+  --color-accent-border: var(--accent-border);
 }
 
 /* ── Design tokens ───────────────────────────────────────── */
@@ -17,7 +21,7 @@
   --accent-border: rgba(0, 255, 204, 0.18);
 }
 
-@supports (color: color-mixin(in oklab, red, blue)) {
+@supports (color: color-mix(in oklab, red, blue)) {
   :root {
     --accent-surface: color-mix(in oklab, #00ffcc 8%, transparent);
     --accent-border: color-mix(in oklab, #00ffcc 18%, transparent);
@@ -25,13 +29,17 @@
 }
 
 /* ── Base ────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
 body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  scroll-behavior: smooth;
   overflow-x: hidden;
 }
 
@@ -66,8 +74,31 @@ body {
   background: var(--accent);
 }
 
+/* ── Marquee animation ───────────────────────────────────── */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
 /* ── Reduced motion ──────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {
@@ -88,13 +119,12 @@ body {
 /* ── Utility: subtle film grain ──────────────────────────── */
 .bg-noise {
   position: relative;
-  overflow: hidden;
 }
 .bg-noise::before {
   content: "";
   position: absolute;
   inset: 0;
-  opacity: 0.04;
+  opacity: 0.035;
   pointer-events: none;
   z-index: 0;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.5'/%3E%3C/svg%3E");
@@ -102,7 +132,7 @@ body {
 
 /* ── Utility: gradient text ──────────────────────────────── */
 .text-gradient {
-  background: linear-gradient(135deg, #ffffff 0%, var(--accent) 100%);
+  background: linear-gradient(135deg, #ffffff 15%, var(--accent) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -113,5 +143,5 @@ body {
   box-shadow: 0 0 30px rgba(0, 255, 204, 0.12);
 }
 .shadow-accent-lg {
-  box-shadow: 0 0 60px rgba(0, 255, 204, 0.18);
+  box-shadow: 0 0 60px rgba(0, 255, 204, 0.16);
 }
