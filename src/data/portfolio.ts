@@ -72,7 +72,7 @@ export const portfolioData = {
         "LocalStorage",
       ],
       github: "https://github.com/darkvex-x/Digi-Moi",
-      demo: "#",
+      demo: "https://digi-moi.vercel.app/#/",
       caseStudy: {
         problem:
           "Managing wedding gifts (Moi) manually is tedious and prone to errors or lost records.",
@@ -126,7 +126,7 @@ export const portfolioData = {
         "Nutrition & Food Information Web App. Built a React and Vite web application for exploring and viewing food facts in a clean, straightforward interface. Focused on modular component structure, fast local development, and smooth client-side interaction.",
       technologies: ["React", "Vite", "JavaScript"],
       github: "https://github.com/darkvex-x/foodfacts-app",
-      demo: "#",
+      demo: "https://foodfacts-app-eosin.vercel.app/",
       caseStudy: {
         problem:
           "Looking up food and nutrition facts quickly needs a simple, distraction-free interface.",
