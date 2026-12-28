@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://darkvex-x.github.io/sitemap.xml",
+    sitemap: "https://elayaraja-portfolio-2026.vercel.app/sitemap.xml",
   };
 }

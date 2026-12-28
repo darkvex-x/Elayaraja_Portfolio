@@ -17,7 +17,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://darkvex-x.github.io"),
+  metadataBase: new URL("https://elayaraja-portfolio-2026.vercel.app"),
   title: {
     template: "%s | Elayaraja G",
     default: "Elayaraja G — Developer Portfolio",
