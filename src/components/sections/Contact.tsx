@@ -9,7 +9,7 @@ import { Button } from "../ui/Button";
 import { Magnetic } from "../ui/Magnetic";
 
 export const Contact = () => {
-  const { email, github, linkedin } = portfolioData.personal;
+  const { email, secondaryEmail, github, linkedin } = portfolioData.personal;
 
   return (
     <section
@@ -55,7 +55,25 @@ export const Contact = () => {
           </Magnetic>
         </div>
 
-        <div className="relative z-10 mt-12 flex items-center justify-center gap-6">
+        <div className="relative z-10 mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 text-sm font-mono text-neutral-400">
+          <a
+            href={`mailto:${email}`}
+            className="hover:text-accent transition-colors"
+          >
+            {email}
+          </a>
+          <span className="hidden sm:inline text-neutral-700" aria-hidden="true">
+            •
+          </span>
+          <a
+            href={`mailto:${secondaryEmail}`}
+            className="hover:text-accent transition-colors"
+          >
+            {secondaryEmail}
+          </a>
+        </div>
+
+        <div className="relative z-10 mt-8 flex items-center justify-center gap-6">
           <a
             href={github}
             target="_blank"
