@@ -109,7 +109,7 @@ export const portfolioData = {
         "Interactive Game. Developed a browser-based memory card matching game featuring 30 progressive levels of increasing difficulty. Implemented card-matching logic and level progression using DOM interactions and event handling. Focused on responsive gameplay and smooth user interaction across devices.",
       technologies: ["HTML", "CSS", "JavaScript"],
       github: "https://github.com/darkvex-x/Elayaraja_Memory-Card-Match",
-      demo: "#",
+      demo: "https://memory-card-match-orcin.vercel.app/",
       caseStudy: {
         problem:
           "Learning core JavaScript logic through a practical, fun project.",
