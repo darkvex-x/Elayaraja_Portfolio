@@ -22,7 +22,7 @@ export const portfolioData = {
     "AI-Assisted Development Workflows",
   ],
   stats: [
-    { label: "Projects Built", value: 3, suffix: "+" },
+    { label: "Projects Built", value: 4, suffix: "+" },
     { label: "Game Levels Engineered", value: 30, suffix: "" },
     { label: "Hackathon (SIH)", value: 1, suffix: "" },
   ],
@@ -71,7 +71,7 @@ export const portfolioData = {
         "Firebase",
         "LocalStorage",
       ],
-      github: "https://github.com/darkvex-x",
+      github: "https://github.com/darkvex-x/Digi-Moi",
       demo: "#",
       caseStudy: {
         problem:
@@ -90,8 +90,8 @@ export const portfolioData = {
       description:
         "Logic Learning Application. Built an interactive web application centered on logical-thinking questions, with a structured question-and-answer learning flow. Designed intuitive navigation and result interactions to keep the learning experience clear and engaging. Refined the application iteratively through AI-assisted development and hands-on testing.",
       technologies: ["React", "Vite", "React Router"],
-      github: "https://github.com/darkvex-x",
-      demo: "#",
+      github: "https://github.com/darkvex-x/Logix",
+      demo: "https://logix-sooty.vercel.app",
       caseStudy: {
         problem:
           "Students need an interactive way to practice and improve their logical thinking.",
@@ -108,7 +108,7 @@ export const portfolioData = {
       description:
         "Interactive Game. Developed a browser-based memory card matching game featuring 30 progressive levels of increasing difficulty. Implemented card-matching logic and level progression using DOM interactions and event handling. Focused on responsive gameplay and smooth user interaction across devices.",
       technologies: ["HTML", "CSS", "JavaScript"],
-      github: "https://github.com/darkvex-x",
+      github: "https://github.com/darkvex-x/Elayaraja_Memory-Card-Match",
       demo: "#",
       caseStudy: {
         problem:
@@ -118,6 +118,23 @@ export const portfolioData = {
         contribution: "Game logic and core development.",
         result:
           "Successfully implemented complex state management in vanilla JavaScript.",
+      },
+    },
+    {
+      title: "FoodFacts App",
+      description:
+        "Nutrition & Food Information Web App. Built a React and Vite web application for exploring and viewing food facts in a clean, straightforward interface. Focused on modular component structure, fast local development, and smooth client-side interaction.",
+      technologies: ["React", "Vite", "JavaScript"],
+      github: "https://github.com/darkvex-x/foodfacts-app",
+      demo: "#",
+      caseStudy: {
+        problem:
+          "Looking up food and nutrition facts quickly needs a simple, distraction-free interface.",
+        idea: "Build a lightweight web app focused on presenting food facts clearly.",
+        built: "A React + Vite single-page application structured for fast browsing.",
+        contribution: "Frontend development and UI implementation.",
+        result:
+          "A clean, responsive prototype ready for deployment and further features.",
       },
     },
   ],
