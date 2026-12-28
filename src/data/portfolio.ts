@@ -91,7 +91,7 @@ export const portfolioData = {
         "Logic Learning Application. Built an interactive web application centered on logical-thinking questions, with a structured question-and-answer learning flow. Designed intuitive navigation and result interactions to keep the learning experience clear and engaging. Refined the application iteratively through AI-assisted development and hands-on testing.",
       technologies: ["React", "Vite", "React Router"],
       github: "https://github.com/darkvex-x/Logix",
-      demo: "https://logix-sooty.vercel.app",
+      demo: "https://logix-x.vercel.app/",
       caseStudy: {
         problem:
           "Students need an interactive way to practice and improve their logical thinking.",

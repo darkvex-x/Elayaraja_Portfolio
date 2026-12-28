@@ -29,6 +29,7 @@ const headerGradients = [
   "from-emerald-500/20 via-teal-500/10 to-transparent",
   "from-cyan-500/20 via-sky-500/10 to-transparent",
   "from-teal-400/20 via-neutral-800/30 to-transparent",
+  "from-emerald-400/15 via-cyan-500/10 to-transparent",
 ];
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -38,6 +39,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 }) => {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const gradient = headerGradients[index % headerGradients.length];
+  const hasDemo = project.demo && project.demo !== "#";
+  const hasGithub = project.github && project.github !== "#";
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -69,6 +72,20 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           aria-hidden="true"
           className={`absolute inset-0 bg-gradient-to-br ${gradient} opacity-75 group-hover:opacity-100 transition-opacity duration-300`}
         />
+
+        {/* Prominent Live badge when deployed */}
+        {hasDemo && (
+          <a
+            href={project.demo}
+            target="_blank"
+            rel="noreferrer"
+            className="absolute top-3.5 right-3.5 z-20 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/70 border border-accent/40 text-accent text-[11px] font-mono uppercase tracking-wider backdrop-blur-md hover:bg-accent hover:text-black transition-colors"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
+            Live
+          </a>
+        )}
+
         <div className="relative z-10 flex flex-col items-center gap-3 text-center px-6">
           <div className="w-11 h-11 rounded-xl bg-black/50 border border-accent/25 flex items-center justify-center text-accent backdrop-blur-sm group-hover:scale-105 transition-transform">
             <FolderGit2 className="w-5 h-5" />
@@ -80,52 +97,51 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       </div>
 
       <div className="relative z-10 p-6 md:p-8 flex flex-col flex-grow">
-        <div className="flex justify-between items-start gap-4 mb-4">
+        <div className="flex justify-between items-start gap-4 mb-3">
           <h3 className="text-xl md:text-2xl font-semibold text-white group-hover:text-accent transition-colors">
             {project.title}
           </h3>
-          <div className="flex gap-3 shrink-0">
-            {project.github !== "#" && (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noreferrer"
-                className="text-neutral-400 hover:text-accent transition-colors p-1 rounded"
-                aria-label={`${project.title} GitHub repository`}
-              >
-                <GithubIcon className="w-5 h-5" />
-              </a>
-            )}
-            {project.demo !== "#" && (
-              <a
-                href={project.demo}
-                target="_blank"
-                rel="noreferrer"
-                className="text-neutral-400 hover:text-accent transition-colors p-1 rounded"
-                aria-label={`${project.title} live demo`}
-              >
-                <ExternalLink className="w-5 h-5" />
-              </a>
-            )}
-          </div>
         </div>
 
-        <p className="text-neutral-400 mb-6 flex-grow leading-relaxed text-sm md:text-base">
+        <p className="text-neutral-400 mb-5 flex-grow leading-relaxed text-sm md:text-base">
           {project.description}
         </p>
 
-        {project.caseStudy && onOpenCaseStudy && (
-          <div className="mb-6">
+        {/* Visible action buttons — easy to spot & click */}
+        <div className="flex flex-wrap items-center gap-2.5 mb-5">
+          {hasDemo && (
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-accent text-black font-semibold text-xs sm:text-sm hover:opacity-90 transition-opacity shadow-[0_0_20px_rgba(0,255,204,0.18)]"
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+              Live Demo
+            </a>
+          )}
+          {hasGithub && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-neutral-700 bg-neutral-950/70 text-neutral-200 hover:border-accent/50 hover:text-accent font-medium text-xs sm:text-sm transition-colors"
+            >
+              <GithubIcon className="w-3.5 h-3.5" />
+              Source Code
+            </a>
+          )}
+          {project.caseStudy && onOpenCaseStudy && (
             <button
               type="button"
               onClick={onOpenCaseStudy}
-              className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded py-1"
+              className="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-mono uppercase tracking-wider text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
             >
-              <span>Open Case Study</span>
+              Case Study
               <ArrowUpRight className="w-3.5 h-3.5" />
             </button>
-          </div>
-        )}
+          )}
+        </div>
 
         <div className="flex flex-wrap gap-2 mt-auto pt-4 border-t border-neutral-800/60">
           {project.technologies.map((tech) => (
