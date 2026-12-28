@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import Link from "next/link";
+import { Menu, X, Search } from "lucide-react";
 import { portfolioData } from "../../data/portfolio";
 
 interface NavLink {
@@ -117,14 +118,26 @@ export const Navbar = () => {
                 </a>
               );
             })}
-            <a
-              href={portfolioData.personal.resume}
-              target="_blank"
-              rel="noreferrer"
+            <button
+              type="button"
+              onClick={() =>
+                window.dispatchEvent(new Event("open-command-palette"))
+              }
+              aria-label="Open command palette"
+              className="inline-flex items-center gap-2 text-xs font-mono text-neutral-400 hover:text-accent border border-neutral-800 hover:border-accent/40 bg-neutral-950/60 px-2.5 py-1.5 rounded-md transition-colors"
+            >
+              <Search className="w-3.5 h-3.5" />
+              <span className="hidden lg:inline">Search</span>
+              <kbd className="px-1.5 py-0.5 text-[10px] rounded bg-neutral-900 border border-neutral-700 text-neutral-400">
+                ⌘K
+              </kbd>
+            </button>
+            <Link
+              href="/resume"
               className="text-sm font-medium text-accent border border-accent/40 bg-accent-surface hover:bg-accent hover:text-black transition-all px-4 py-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               Resume
-            </a>
+            </Link>
           </nav>
 
           {/* Mobile Toggle */}
@@ -163,15 +176,13 @@ export const Navbar = () => {
                     {link.name}
                   </a>
                 ))}
-                <a
-                  href={portfolioData.personal.resume}
-                  target="_blank"
-                  rel="noreferrer"
+                <Link
+                  href="/resume"
                   onClick={() => setMobileMenuOpen(false)}
                   className="text-base font-medium text-black bg-accent hover:opacity-90 text-center py-2.5 rounded-md mt-2 transition-opacity"
                 >
                   Resume
-                </a>
+                </Link>
               </nav>
             </motion.div>
           )}

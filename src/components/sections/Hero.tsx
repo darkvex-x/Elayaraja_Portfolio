@@ -13,20 +13,30 @@ const roles = [
   "interactive learning tools",
 ];
 
-const terminalLines = [
-  { type: "cmd", text: "whoami" },
-  { type: "out", text: "elayaraja.g" },
-  { type: "cmd", text: "cat profile.json" },
-  { type: "json-key", key: "role", value: '"B.Tech CSE (Applied AI)"' },
-  { type: "json-key", key: "location", value: '"Tamil Nadu, India"' },
-  { type: "json-key", key: "stack", value: '["React", "Next.js", "Firebase"]' },
-  { type: "json-key", key: "status", value: '"Building & learning daily"' },
+type TerminalEntry =
+  | { kind: "cmd"; text: string }
+  | { kind: "out"; text: string }
+  | { kind: "accent"; text: string }
+  | { kind: "json"; key: string; value: string };
+
+const initialHistory: TerminalEntry[] = [
+  { kind: "cmd", text: "whoami" },
+  { kind: "out", text: "elayaraja.g" },
+  { kind: "cmd", text: "cat profile.json" },
+  { kind: "json", key: "role", value: '"B.Tech CSE (Applied AI)"' },
+  { kind: "json", key: "location", value: '"Tamil Nadu, India"' },
+  { kind: "json", key: "stack", value: '["React", "Next.js", "Firebase"]' },
+  { kind: "accent", text: 'Type "help" for interactive commands.' },
 ];
 
 export const Hero = () => {
   const [roleIndex, setRoleIndex] = useState(0);
   const [visibleLines, setVisibleLines] = useState(0);
+  const [history, setHistory] = useState<TerminalEntry[]>(initialHistory);
+  const [command, setCommand] = useState("");
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const terminalScrollRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   // Rotate tagline phrase every 3.2s
   useEffect(() => {
@@ -36,14 +46,96 @@ export const Hero = () => {
     return () => clearInterval(timer);
   }, []);
 
-  // Type-in reveal for terminal panel
+  // Type-in reveal for initial terminal lines
   useEffect(() => {
-    if (visibleLines >= terminalLines.length) return;
+    if (visibleLines >= initialHistory.length) return;
     const timeout = setTimeout(() => {
       setVisibleLines((prev) => prev + 1);
-    }, 260);
+    }, 220);
     return () => clearTimeout(timeout);
   }, [visibleLines]);
+
+  // Auto-scroll terminal output when history changes
+  useEffect(() => {
+    const el = terminalScrollRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [history, visibleLines]);
+
+  // Handle interactive terminal commands
+  const runCommand = (raw: string) => {
+    const cmd = raw.trim().toLowerCase();
+    if (!cmd) return;
+
+    if (cmd === "clear") {
+      setHistory([{ kind: "accent", text: 'Cleared. Type "help" anytime.' }]);
+      setVisibleLines(1);
+      setCommand("");
+      return;
+    }
+
+    const next: TerminalEntry[] = [{ kind: "cmd", text: raw.trim() }];
+
+    switch (cmd) {
+      case "help":
+        next.push({
+          kind: "out",
+          text: "Commands: whoami, skills, projects, journey, contact, resume, clear",
+        });
+        break;
+      case "whoami":
+        next.push({
+          kind: "out",
+          text: `${portfolioData.personal.name} — ${portfolioData.personal.role}`,
+        });
+        break;
+      case "skills":
+        next.push({
+          kind: "accent",
+          text: portfolioData.skills.frontend
+            .concat(portfolioData.skills.backend)
+            .join(" · "),
+        });
+        break;
+      case "projects":
+        next.push({
+          kind: "out",
+          text: portfolioData.projects.map((p) => `• ${p.title}`).join("   "),
+        });
+        break;
+      case "journey":
+        next.push({
+          kind: "out",
+          text: "2nd Yr CSE @ Takshashila (Kalvium) · SIH 2026 Internal Hackathon",
+        });
+        break;
+      case "contact":
+        next.push({
+          kind: "accent",
+          text: `${portfolioData.personal.email} | ${portfolioData.personal.secondaryEmail}`,
+        });
+        break;
+      case "resume":
+        next.push({
+          kind: "accent",
+          text: "Opening /resume.pdf in a new tab...",
+        });
+        window.open(portfolioData.personal.resume, "_blank", "noopener,noreferrer");
+        break;
+      default:
+        next.push({
+          kind: "out",
+          text: `Command not found: "${raw.trim()}". Try "help".`,
+        });
+        break;
+    }
+
+    setHistory((prev) => {
+      const merged = [...prev, ...next];
+      setVisibleLines(merged.length);
+      return merged;
+    });
+    setCommand("");
+  };
 
   // Mouse-reactive parallax canvas starfield (respects prefers-reduced-motion)
   useEffect(() => {
@@ -103,7 +195,6 @@ export const Hero = () => {
     const renderFrame = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Smoothly ease parallax offset toward mouse target
       mouse.x += (mouse.tx - mouse.x) * 0.05;
       mouse.y += (mouse.ty - mouse.y) * 0.05;
 
@@ -156,7 +247,7 @@ export const Hero = () => {
         className="absolute inset-0 z-0 w-full h-full pointer-events-none"
       />
 
-      {/* Ambient mint & neutral radial glow */}
+      {/* Ambient mint radial glow */}
       <motion.div
         aria-hidden="true"
         animate={{ scale: [1, 1.12, 1], opacity: [0.22, 0.34, 0.22] }}
@@ -248,13 +339,15 @@ export const Hero = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="lg:col-span-5 w-full max-w-md lg:max-w-none mx-auto relative"
         >
-          {/* Decorative orbit ring behind card */}
           <div
             aria-hidden="true"
             className="hidden sm:block absolute -inset-4 rounded-3xl border border-accent/10 -z-10 rotate-2"
           />
 
-          <div className="bg-neutral-950/85 border border-neutral-800/90 hover:border-accent/30 transition-colors rounded-2xl overflow-hidden shadow-accent-lg backdrop-blur-md">
+          <div
+            onClick={() => inputRef.current?.focus()}
+            className="bg-neutral-950/90 border border-neutral-800/90 hover:border-accent/35 transition-colors rounded-2xl overflow-hidden shadow-accent-lg backdrop-blur-md cursor-text"
+          >
             {/* Terminal header */}
             <div className="bg-neutral-900/90 px-4 py-3 flex items-center justify-between border-b border-neutral-800">
               <div className="flex items-center gap-2">
@@ -269,57 +362,63 @@ export const Hero = () => {
             </div>
 
             {/* Terminal body */}
-            <div className="p-5 sm:p-6 font-mono text-sm leading-relaxed space-y-2.5 min-h-[260px]">
-              {terminalLines.slice(0, visibleLines).map((line, i) => {
-                if (line.type === "cmd") {
+            <div
+              ref={terminalScrollRef}
+              className="p-5 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed space-y-2 h-[270px] overflow-y-auto"
+            >
+              {history.slice(0, visibleLines).map((line, i) => {
+                if (line.kind === "cmd") {
                   return (
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0, x: -6 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      className="flex items-center gap-2 pt-1 first:pt-0"
-                    >
+                    <div key={i} className="flex items-center gap-2 pt-1 first:pt-0">
                       <span className="text-accent select-none">❯</span>
                       <span className="text-white">{line.text}</span>
-                    </motion.div>
+                    </div>
                   );
                 }
-                if (line.type === "out") {
+                if (line.kind === "out") {
                   return (
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      className="text-neutral-300 pl-5"
-                    >
+                    <div key={i} className="text-neutral-300 pl-5 break-words">
                       {line.text}
-                    </motion.div>
+                    </div>
+                  );
+                }
+                if (line.kind === "accent") {
+                  return (
+                    <div key={i} className="text-accent/90 pl-5 break-words">
+                      {line.text}
+                    </div>
                   );
                 }
                 return (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    className="pl-5 text-xs sm:text-sm"
-                  >
+                  <div key={i} className="pl-5">
                     <span className="text-neutral-500">&quot;{line.key}&quot;</span>
                     <span className="text-neutral-400">: </span>
                     <span className="text-accent">{line.value}</span>
-                  </motion.div>
+                  </div>
                 );
               })}
 
-              {/* Blinking prompt cursor */}
-              <div className="flex items-center gap-2 pt-2">
+              {/* Interactive prompt */}
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  runCommand(command);
+                }}
+                className="flex items-center gap-2 pt-1"
+              >
                 <span className="text-accent select-none">❯</span>
-                <motion.span
-                  aria-hidden="true"
-                  animate={{ opacity: [1, 0, 1] }}
-                  transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                  className="inline-block w-2.5 h-4 bg-accent"
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={command}
+                  onChange={(e) => setCommand(e.target.value)}
+                  placeholder="try: help"
+                  aria-label="Interactive portfolio terminal"
+                  spellCheck={false}
+                  autoComplete="off"
+                  className="flex-1 bg-transparent text-white placeholder:text-neutral-600 focus:outline-none caret-accent"
                 />
-              </div>
+              </form>
             </div>
           </div>
         </motion.div>

@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "../components/layout/Navbar";
 import { Footer } from "../components/layout/Footer";
 import { CursorGlow } from "../components/ui/CursorGlow";
+import { CommandPalette } from "../components/ui/CommandPalette";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -88,6 +89,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <CursorGlow />
+        <CommandPalette />
         <Navbar />
         <main id="main-content" className="flex-grow flex flex-col">
           {children}

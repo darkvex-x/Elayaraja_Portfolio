@@ -1,15 +1,24 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, ArrowUpRight } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "../ui/SocialIcons";
+import { Mail, ArrowUpRight, Copy, Check } from "lucide-react";
 import { portfolioData } from "../../data/portfolio";
 import { Button } from "../ui/Button";
 import { Magnetic } from "../ui/Magnetic";
+import { GithubIcon, LinkedinIcon } from "../ui/SocialIcons";
 
 export const Contact = () => {
   const { email, secondaryEmail, github, linkedin } = portfolioData.personal;
+  const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
+
+  const handleCopy = (addr: string) => {
+    navigator.clipboard?.writeText(addr).catch(() => {});
+    setCopiedEmail(addr);
+    window.setTimeout(() => {
+      setCopiedEmail((curr) => (curr === addr ? null : curr));
+    }, 1800);
+  };
 
   return (
     <section
@@ -55,22 +64,37 @@ export const Contact = () => {
           </Magnetic>
         </div>
 
-        <div className="relative z-10 mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 text-sm font-mono text-neutral-400">
-          <a
-            href={`mailto:${email}`}
-            className="hover:text-accent transition-colors"
-          >
-            {email}
-          </a>
-          <span className="hidden sm:inline text-neutral-700" aria-hidden="true">
-            •
-          </span>
-          <a
-            href={`mailto:${secondaryEmail}`}
-            className="hover:text-accent transition-colors"
-          >
-            {secondaryEmail}
-          </a>
+        {/* One-click copyable email pills */}
+        <div className="relative z-10 mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+          {[email, secondaryEmail].map((addr) => {
+            const isCopied = copiedEmail === addr;
+            return (
+              <div
+                key={addr}
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-neutral-950/70 border border-neutral-800 hover:border-accent/35 transition-colors text-xs sm:text-sm font-mono"
+              >
+                <a
+                  href={`mailto:${addr}`}
+                  className="text-neutral-300 hover:text-accent transition-colors"
+                >
+                  {addr}
+                </a>
+                <button
+                  type="button"
+                  onClick={() => handleCopy(addr)}
+                  aria-label={`Copy ${addr}`}
+                  className="p-1 rounded text-neutral-500 hover:text-accent transition-colors"
+                  title={isCopied ? "Copied!" : "Copy email"}
+                >
+                  {isCopied ? (
+                    <Check className="w-3.5 h-3.5 text-accent" />
+                  ) : (
+                    <Copy className="w-3.5 h-3.5" />
+                  )}
+                </button>
+              </div>
+            );
+          })}
         </div>
 
         <div className="relative z-10 mt-8 flex items-center justify-center gap-6">

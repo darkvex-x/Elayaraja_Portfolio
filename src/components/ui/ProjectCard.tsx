@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, ExternalLink, FolderGit2 } from "lucide-react";
-import { GithubIcon } from "./SocialIcons";
+import { motion } from "framer-motion";
+import { ExternalLink, FolderGit2, ArrowUpRight } from "lucide-react";
 import { Badge } from "./Badge";
+import { GithubIcon } from "./SocialIcons";
 
 interface ProjectCardProps {
   project: {
@@ -22,6 +22,7 @@ interface ProjectCardProps {
     };
   };
   index: number;
+  onOpenCaseStudy?: () => void;
 }
 
 const headerGradients = [
@@ -33,8 +34,8 @@ const headerGradients = [
 export const ProjectCard: React.FC<ProjectCardProps> = ({
   project,
   index,
+  onOpenCaseStudy,
 }) => {
-  const [expanded, setExpanded] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const gradient = headerGradients[index % headerGradients.length];
 
@@ -45,10 +46,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 
   return (
     <motion.article
+      layout
       initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.96 }}
+      transition={{ duration: 0.35, delay: index * 0.05 }}
       onMouseMove={handleMouseMove}
       className="group relative flex flex-col rounded-2xl bg-neutral-900/45 border border-neutral-800 overflow-hidden hover:border-accent/40 transition-colors"
     >
@@ -112,67 +114,16 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           {project.description}
         </p>
 
-        {/* Accessible, touch-friendly expandable case study */}
-        {project.caseStudy && (
+        {project.caseStudy && onOpenCaseStudy && (
           <div className="mb-6">
             <button
               type="button"
-              onClick={() => setExpanded((prev) => !prev)}
-              aria-expanded={expanded}
-              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded py-1"
+              onClick={onOpenCaseStudy}
+              className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded py-1"
             >
-              <span>{expanded ? "Hide Case Study" : "Read Case Study"}</span>
-              <ChevronDown
-                className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                  expanded ? "rotate-180" : ""
-                }`}
-              />
+              <span>Open Case Study</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </button>
-
-            <AnimatePresence initial={false}>
-              {expanded && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.25 }}
-                  className="overflow-hidden"
-                >
-                  <div className="mt-3 space-y-2.5 text-sm text-neutral-300 bg-neutral-950/75 p-4 rounded-xl border border-neutral-800/90">
-                    <p>
-                      <span className="text-accent font-mono text-xs uppercase tracking-wide mr-2">
-                        Problem:
-                      </span>
-                      {project.caseStudy.problem}
-                    </p>
-                    <p>
-                      <span className="text-accent font-mono text-xs uppercase tracking-wide mr-2">
-                        Idea:
-                      </span>
-                      {project.caseStudy.idea}
-                    </p>
-                    <p>
-                      <span className="text-accent font-mono text-xs uppercase tracking-wide mr-2">
-                        Built:
-                      </span>
-                      {project.caseStudy.built}
-                    </p>
-                    <p>
-                      <span className="text-accent font-mono text-xs uppercase tracking-wide mr-2">
-                        Role:
-                      </span>
-                      {project.caseStudy.contribution}
-                    </p>
-                    <p>
-                      <span className="text-accent font-mono text-xs uppercase tracking-wide mr-2">
-                        Result:
-                      </span>
-                      {project.caseStudy.result}
-                    </p>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
           </div>
         )}
 
