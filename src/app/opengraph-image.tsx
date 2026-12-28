@@ -67,8 +67,8 @@ export default function OpenGraphImage() {
               lineHeight: 1.35,
             }}
           >
-            B.Tech CSE (Applied AI) Student · Building practical web apps with
-            React, Next.js, Tailwind CSS &amp; Firebase
+            Full-Stack Developer · B.Tech CSE (Applied AI) · React, Next.js,
+            Express, Firebase &amp; SQLite
           </div>
         </div>
 

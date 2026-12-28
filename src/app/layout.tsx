@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     default: "Elayaraja G — Developer Portfolio",
   },
   description:
-    "Portfolio of Elayaraja G, a Computer Science Student & AI-Assisted Developer. Building practical web applications with React, Next.js, Tailwind CSS, Firebase, and GenAI.",
+    "Portfolio of Elayaraja G, a Full-Stack Developer and B.Tech CSE (Applied AI) student building web applications with React, Next.js, Node.js, Express, Firebase, and SQLite.",
   keywords: [
     "Elayaraja G",
     "developer portfolio",
@@ -56,14 +56,14 @@ export const metadata: Metadata = {
     url: "/",
     title: "Elayaraja G — Developer Portfolio",
     description:
-      "Portfolio of Elayaraja G, a Computer Science Student & AI-Assisted Developer.",
+      "Full-Stack Developer & B.Tech CSE (Applied AI) student building web apps with React, Next.js, Express, Firebase, and SQLite.",
     siteName: "Elayaraja G Portfolio",
   },
   twitter: {
     card: "summary_large_image",
     title: "Elayaraja G — Developer Portfolio",
     description:
-      "Portfolio of Elayaraja G, a Computer Science Student & AI-Assisted Developer.",
+      "Full-Stack Developer & B.Tech CSE (Applied AI) student building web apps with React, Next.js, Express, Firebase, and SQLite.",
   },
 };
 
