@@ -3,8 +3,7 @@
 import React, { useEffect, useState } from "react";
 
 export const CursorGlow = () => {
-  const [pos, setPos] = useState({ x: -1000, y: -1000 });
-  const [enabled, setEnabled] = useState(false);
+  const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     const canHover = window.matchMedia(
@@ -15,7 +14,6 @@ export const CursorGlow = () => {
     ).matches;
 
     if (!canHover || reduced) return;
-    setEnabled(true);
 
     const handleMove = (e: MouseEvent) => {
       setPos({ x: e.clientX, y: e.clientY });
@@ -25,7 +23,7 @@ export const CursorGlow = () => {
     return () => window.removeEventListener("mousemove", handleMove);
   }, []);
 
-  if (!enabled) return null;
+  if (!pos) return null;
 
   return (
     <div
