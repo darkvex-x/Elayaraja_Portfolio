@@ -72,6 +72,12 @@ export const portfolioData = {
       ],
       github: "https://github.com/darkvex-x/Digi-Moi",
       demo: "https://digi-moi.vercel.app/#/",
+      architecture: [
+        "React + Vite UI",
+        "Permission & Event Context",
+        "Firestore + Security Rules",
+        "Thermal Print / jsPDF / xlsx",
+      ],
       caseStudy: {
         problem:
           "Tracking wedding Moi contributions in paper ledgers leads to calculation errors, slow lookups, and missing receipts during busy events.",
@@ -97,6 +103,12 @@ export const portfolioData = {
       ],
       github: "https://github.com/darkvex-x/Logix",
       demo: "https://logix-x.vercel.app/",
+      architecture: [
+        "React Router Client",
+        "Quiz & Learning Context",
+        "Express REST API",
+        "SQLite + Migrations & Tests",
+      ],
       caseStudy: {
         problem:
           "Students preparing for logic and interview rounds often face passive question lists with no structured feedback or learning progression.",
@@ -116,6 +128,12 @@ export const portfolioData = {
       technologies: ["HTML", "CSS", "JavaScript"],
       github: "https://github.com/darkvex-x/Elayaraja_Memory-Card-Match",
       demo: "https://memory-card-match-orcin.vercel.app/",
+      architecture: [
+        "HTML / CSS 3D Cards",
+        "Event & Timer Engine",
+        "30-Level State Machine",
+        "Local Progress Storage",
+      ],
       caseStudy: {
         problem:
           "Building a responsive, multi-level puzzle game from scratch without frameworks requires clean state management and DOM discipline.",
@@ -135,6 +153,12 @@ export const portfolioData = {
       technologies: ["React", "Vite", "JavaScript", "REST API"],
       github: "https://github.com/darkvex-x/foodfacts-app",
       demo: "https://foodfacts-app-eosin.vercel.app/",
+      architecture: [
+        "SearchBar Component",
+        "Async Fetch Handler",
+        "Open Food Facts REST API",
+        "Filter + FoodList / Card UI",
+      ],
       caseStudy: {
         problem:
           "Checking product details across large open nutrition datasets requires fast search and resilient handling of incomplete API entries.",

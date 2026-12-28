@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ExternalLink, X, ArrowRight } from "lucide-react";
+import { ExternalLink, X, ArrowRight, ChevronDown } from "lucide-react";
 import { portfolioData } from "../../data/portfolio";
 import { SectionHeader } from "../ui/SectionHeader";
 import { ProjectCard } from "../ui/ProjectCard";
@@ -129,6 +129,29 @@ export const Projects = () => {
               <p className="text-neutral-300 leading-relaxed">
                 {selected.description}
               </p>
+
+              {/* Architecture flow diagram */}
+              {selected.architecture && selected.architecture.length > 0 && (
+                <div>
+                  <div className="text-xs font-mono uppercase tracking-wider text-neutral-500 mb-3">
+                    Architecture Flow
+                  </div>
+                  <div className="p-4 rounded-xl bg-neutral-900/40 border border-neutral-800/80 flex flex-col items-stretch gap-1.5">
+                    {selected.architecture.map((node, i) => (
+                      <React.Fragment key={node}>
+                        <div className="px-3 py-2 rounded-lg bg-neutral-950 border border-accent/25 text-xs sm:text-sm font-mono text-neutral-200 text-center">
+                          {node}
+                        </div>
+                        {i < selected.architecture.length - 1 && (
+                          <div className="flex justify-center text-accent/60">
+                            <ChevronDown className="w-3.5 h-3.5" />
+                          </div>
+                        )}
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* Visual flow */}
               {selected.caseStudy && (
