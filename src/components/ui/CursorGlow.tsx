@@ -28,7 +28,7 @@ export const CursorGlow = () => {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-30 transition-opacity duration-300"
+      className="print:hidden pointer-events-none fixed inset-0 z-30 transition-opacity duration-300"
       style={{
         background: `radial-gradient(520px circle at ${pos.x}px ${pos.y}px, rgba(0, 255, 204, 0.045), transparent 60%)`,
       }}

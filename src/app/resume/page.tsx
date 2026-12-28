@@ -10,7 +10,7 @@ export default function ResumePage() {
   const { personal, skills, projects, journey } = portfolioData;
 
   return (
-    <div className="min-h-screen pt-28 pb-20 px-6 max-w-4xl mx-auto">
+    <div className="min-h-screen pt-28 pb-20 px-6 max-w-4xl mx-auto print:min-h-0 print:pt-0 print:pb-0 print:px-0 print:max-w-none">
       {/* Top action bar (hidden when printing) */}
       <div className="print:hidden flex flex-wrap items-center justify-between gap-4 mb-10">
         <Link
@@ -42,7 +42,7 @@ export default function ResumePage() {
       </div>
 
       {/* Printable Resume Sheet */}
-      <article className="p-8 sm:p-12 rounded-3xl bg-neutral-950 border border-neutral-800 print:border-0 print:bg-white print:text-black print:p-0 space-y-10">
+      <article className="p-8 sm:p-12 rounded-3xl bg-neutral-950 border border-neutral-800 print:rounded-none print:border-0 print:bg-white print:text-neutral-900 print:p-0 space-y-10 print:space-y-6">
         {/* Header */}
         <header className="border-b border-neutral-800 print:border-neutral-300 pb-8">
           <h1 className="text-4xl font-bold tracking-tight text-white print:text-black">

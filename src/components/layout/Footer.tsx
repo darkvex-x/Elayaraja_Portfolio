@@ -5,7 +5,7 @@ import { portfolioData } from "../../data/portfolio";
 
 export const Footer = () => {
   return (
-    <footer className="border-t border-neutral-900 bg-black mt-16 md:mt-24">
+    <footer className="print:hidden border-t border-neutral-900 bg-black mt-16 md:mt-24">
       <div className="max-w-7xl mx-auto px-6 py-10 md:py-12 flex flex-col md:flex-row justify-between items-center gap-6">
         <div className="text-center md:text-left space-y-1">
           <div className="text-neutral-400 text-sm">

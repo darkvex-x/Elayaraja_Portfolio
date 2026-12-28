@@ -145,3 +145,24 @@ body {
 .shadow-accent-lg {
   box-shadow: 0 0 60px rgba(0, 255, 204, 0.16);
 }
+
+/* ── Print styles (clean resume output) ──────────────────── */
+@media print {
+  @page {
+    margin: 0.6in;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  header,
+  footer,
+  .print-hidden {
+    display: none !important;
+  }
+}

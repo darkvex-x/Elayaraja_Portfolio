@@ -72,12 +72,12 @@ export const Navbar = () => {
       {/* Scroll progress bar */}
       <motion.div
         aria-hidden="true"
-        className="fixed top-0 left-0 right-0 h-[2px] bg-accent origin-left z-[60] shadow-[0_0_10px_rgba(0,255,204,0.6)]"
+        className="print:hidden fixed top-0 left-0 right-0 h-[2px] bg-accent origin-left z-[60] shadow-[0_0_10px_rgba(0,255,204,0.6)]"
         style={{ scaleX }}
       />
 
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`print:hidden fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
             ? "bg-black/75 backdrop-blur-md border-b border-neutral-900/90"
             : "bg-transparent"
