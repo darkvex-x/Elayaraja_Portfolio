@@ -23,7 +23,7 @@ export const portfolioData = {
   stats: [
     { label: "Projects Built", value: 3, suffix: "+" },
     { label: "Game Levels Engineered", value: 30, suffix: "" },
-    { label: "Hackathons", value: 2, suffix: "" },
+    { label: "Hackathon (SIH)", value: 1, suffix: "" },
   ],
   skills: {
     programming: ["C++", "Java", "JavaScript"],
@@ -157,13 +157,8 @@ export const portfolioData = {
     },
     {
       year: "2026",
-      title: "Smart India Hackathon 2026 — Participant",
-      description: "Participated in the hackathon.",
-    },
-    {
-      year: "2026",
-      title: "Internal Hackathon",
-      description: "Participated in the internal hackathon.",
+      title: "Smart India Hackathon 2026 — Internal Hackathon",
+      description: "Participated in the internal SIH 2026 hackathon.",
     },
     {
       year: "2023",
