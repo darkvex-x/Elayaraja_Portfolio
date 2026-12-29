@@ -72,6 +72,7 @@ export const portfolioData = {
       ],
       github: "https://github.com/darkvex-x/Digi-Moi",
       demo: "https://digi-moi.vercel.app/#/",
+      image: "/projects/digi-moi.jpg",
       architecture: [
         "React + Vite UI",
         "Permission & Event Context",
