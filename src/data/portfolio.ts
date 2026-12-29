@@ -103,6 +103,7 @@ export const portfolioData = {
       ],
       github: "https://github.com/darkvex-x/Logix",
       demo: "https://logix-x.vercel.app/",
+      image: "/projects/logix.png",
       architecture: [
         "React Router Client",
         "Quiz & Learning Context",
@@ -128,6 +129,7 @@ export const portfolioData = {
       technologies: ["HTML", "CSS", "JavaScript"],
       github: "https://github.com/darkvex-x/Elayaraja_Memory-Card-Match",
       demo: "https://memory-card-match-orcin.vercel.app/",
+      image: "/projects/memory-card-match.png",
       architecture: [
         "HTML / CSS 3D Cards",
         "Event & Timer Engine",
