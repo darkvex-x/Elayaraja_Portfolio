@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ExternalLink, FolderGit2, ArrowUpRight } from "lucide-react";
 import { Badge } from "./Badge";
@@ -13,6 +14,7 @@ interface ProjectCardProps {
     technologies: string[];
     github: string;
     demo: string;
+    image?: string;
     caseStudy?: {
       problem: string;
       idea: string;
@@ -66,12 +68,38 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         }}
       />
 
-      {/* Stylized project header */}
-      <div className="h-44 bg-neutral-950 border-b border-neutral-800/80 relative overflow-hidden flex items-center justify-center bg-grid">
-        <div
-          aria-hidden="true"
-          className={`absolute inset-0 bg-gradient-to-br ${gradient} opacity-75 group-hover:opacity-100 transition-opacity duration-300`}
-        />
+      {/* Stylized project header or real screenshot */}
+      <div className="h-48 bg-neutral-950 border-b border-neutral-800/80 relative overflow-hidden flex items-center justify-center bg-grid">
+        {project.image ? (
+          <>
+            <Image
+              src={project.image}
+              alt={`${project.title} screenshot`}
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-neutral-950/60 via-transparent to-black/20 pointer-events-none"
+            />
+          </>
+        ) : (
+          <>
+            <div
+              aria-hidden="true"
+              className={`absolute inset-0 bg-gradient-to-br ${gradient} opacity-75 group-hover:opacity-100 transition-opacity duration-300`}
+            />
+            <div className="relative z-10 flex flex-col items-center gap-3 text-center px-6">
+              <div className="w-11 h-11 rounded-xl bg-black/50 border border-accent/25 flex items-center justify-center text-accent backdrop-blur-sm group-hover:scale-105 transition-transform">
+                <FolderGit2 className="w-5 h-5" />
+              </div>
+              <span className="text-neutral-300 font-mono tracking-[0.2em] uppercase text-xs">
+                0{index + 1} · {project.title}
+              </span>
+            </div>
+          </>
+        )}
 
         {/* Prominent Live badge when deployed */}
         {hasDemo && (
@@ -79,21 +107,12 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             href={project.demo}
             target="_blank"
             rel="noreferrer"
-            className="absolute top-3.5 right-3.5 z-20 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/70 border border-accent/40 text-accent text-[11px] font-mono uppercase tracking-wider backdrop-blur-md hover:bg-accent hover:text-black transition-colors"
+            className="absolute top-3.5 right-3.5 z-20 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/75 border border-accent/40 text-accent text-[11px] font-mono uppercase tracking-wider backdrop-blur-md hover:bg-accent hover:text-black transition-colors"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
             Live
           </a>
         )}
-
-        <div className="relative z-10 flex flex-col items-center gap-3 text-center px-6">
-          <div className="w-11 h-11 rounded-xl bg-black/50 border border-accent/25 flex items-center justify-center text-accent backdrop-blur-sm group-hover:scale-105 transition-transform">
-            <FolderGit2 className="w-5 h-5" />
-          </div>
-          <span className="text-neutral-300 font-mono tracking-[0.2em] uppercase text-xs">
-            0{index + 1} · {project.title}
-          </span>
-        </div>
       </div>
 
       <div className="relative z-10 p-6 md:p-8 flex flex-col flex-grow">

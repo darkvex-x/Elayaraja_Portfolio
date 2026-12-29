@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ExternalLink, X, ArrowRight, ChevronDown } from "lucide-react";
 import { portfolioData } from "../../data/portfolio";
@@ -9,7 +10,7 @@ import { ProjectCard } from "../ui/ProjectCard";
 import { Badge } from "../ui/Badge";
 import { GithubIcon } from "../ui/SocialIcons";
 
-type Project = (typeof portfolioData.projects)[number];
+type Project = (typeof portfolioData.projects)[number] & { image?: string };
 
 export const Projects = () => {
   const { projects } = portfolioData;
@@ -125,6 +126,18 @@ export const Projects = () => {
                   <X className="w-5 h-5" />
                 </button>
               </div>
+
+              {selected.image && (
+                <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-neutral-800 bg-neutral-900 shrink-0">
+                  <Image
+                    src={selected.image}
+                    alt={`${selected.title} screenshot`}
+                    fill
+                    sizes="512px"
+                    className="object-cover object-top"
+                  />
+                </div>
+              )}
 
               <p className="text-neutral-300 leading-relaxed">
                 {selected.description}

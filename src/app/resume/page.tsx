@@ -42,17 +42,17 @@ export default function ResumePage() {
       </div>
 
       {/* Printable Resume Sheet */}
-      <article className="p-8 sm:p-12 rounded-3xl bg-neutral-950 border border-neutral-800 print:rounded-none print:border-0 print:bg-white print:text-neutral-900 print:p-0 space-y-10 print:space-y-6">
+      <article className="p-8 sm:p-12 rounded-3xl bg-neutral-950 border border-neutral-800 print:rounded-none print:border-0 print:bg-white print:text-neutral-900 print:p-[0.5in] space-y-10 print:space-y-4 print:text-[13px] print:leading-snug">
         {/* Header */}
-        <header className="border-b border-neutral-800 print:border-neutral-300 pb-8">
-          <h1 className="text-4xl font-bold tracking-tight text-white print:text-black">
+        <header className="border-b border-neutral-800 print:border-neutral-300 pb-8 print:pb-4 print:!block">
+          <h1 className="text-4xl print:text-3xl font-bold tracking-tight text-white print:text-black">
             {personal.name}
           </h1>
-          <p className="text-accent print:text-neutral-700 font-mono text-sm mt-2">
+          <p className="text-accent print:text-neutral-700 font-mono text-sm print:text-xs mt-2 print:mt-1">
             {personal.role}
           </p>
 
-          <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm text-neutral-400 print:text-neutral-700 mt-5">
+          <div className="flex flex-wrap gap-x-6 gap-y-2 print:gap-x-4 print:gap-y-1 text-xs sm:text-sm print:text-[11px] text-neutral-400 print:text-neutral-700 mt-5 print:mt-2.5">
             <span className="inline-flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5" />
               {personal.location}
@@ -91,20 +91,20 @@ export default function ResumePage() {
 
         {/* Summary */}
         <section>
-          <h2 className="text-xs font-mono uppercase tracking-widest text-accent print:text-neutral-900 mb-3">
+          <h2 className="text-xs font-mono uppercase tracking-widest text-accent print:text-neutral-900 mb-3 print:mb-1.5 print:font-bold">
             Summary
           </h2>
-          <p className="text-neutral-300 print:text-neutral-800 leading-relaxed text-sm sm:text-base">
+          <p className="text-neutral-300 print:text-neutral-800 leading-relaxed print:leading-snug text-sm sm:text-base print:text-xs">
             {personal.about}
           </p>
         </section>
 
         {/* Skills */}
         <section>
-          <h2 className="text-xs font-mono uppercase tracking-widest text-accent print:text-neutral-900 mb-4">
+          <h2 className="text-xs font-mono uppercase tracking-widest text-accent print:text-neutral-900 mb-4 print:mb-2 print:font-bold">
             Technical Skills
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <div className="grid grid-cols-1 sm:grid-cols-2 print:grid-cols-2 gap-3 print:gap-x-6 print:gap-y-1.5 text-sm print:text-xs">
             {[
               { label: "Programming", items: skills.programming },
               { label: "Frontend", items: skills.frontend },
@@ -127,21 +127,21 @@ export default function ResumePage() {
 
         {/* Projects */}
         <section>
-          <h2 className="text-xs font-mono uppercase tracking-widest text-accent print:text-neutral-900 mb-4">
+          <h2 className="text-xs font-mono uppercase tracking-widest text-accent print:text-neutral-900 mb-4 print:mb-2 print:font-bold">
             Selected Projects
           </h2>
-          <div className="space-y-5">
+          <div className="space-y-5 print:space-y-2.5">
             {projects.map((p) => (
               <div key={p.title}>
-                <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
-                  <h3 className="font-semibold text-white print:text-black">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1 print:mb-0.5">
+                  <h3 className="font-semibold text-white print:text-black print:text-sm">
                     {p.title}
                   </h3>
-                  <span className="text-xs font-mono text-neutral-500 print:text-neutral-600">
+                  <span className="text-xs print:text-[10px] font-mono text-neutral-500 print:text-neutral-600">
                     {p.technologies.join(" · ")}
                   </span>
                 </div>
-                <p className="text-sm text-neutral-400 print:text-neutral-700 leading-relaxed">
+                <p className="text-sm print:text-xs text-neutral-400 print:text-neutral-700 leading-relaxed print:leading-snug">
                   {p.caseStudy?.built ?? p.description}{" "}
                   {p.caseStudy?.result}
                 </p>
@@ -152,23 +152,23 @@ export default function ResumePage() {
 
         {/* Education & Achievements */}
         <section>
-          <h2 className="text-xs font-mono uppercase tracking-widest text-accent print:text-neutral-900 mb-4">
+          <h2 className="text-xs font-mono uppercase tracking-widest text-accent print:text-neutral-900 mb-4 print:mb-2 print:font-bold">
             Education &amp; Journey
           </h2>
-          <div className="space-y-3">
+          <div className="space-y-3 print:space-y-1.5">
             {journey.map((item) => (
               <div
                 key={`${item.year}-${item.title}`}
-                className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4"
+                className="flex flex-col sm:flex-row print:flex-row sm:items-baseline print:items-baseline gap-1 sm:gap-4 print:gap-4"
               >
-                <span className="font-mono text-xs text-accent print:text-neutral-600 w-20 shrink-0">
+                <span className="font-mono text-xs print:text-[11px] text-accent print:text-neutral-600 w-20 shrink-0">
                   {item.year}
                 </span>
                 <div>
-                  <div className="font-semibold text-sm text-white print:text-black">
+                  <div className="font-semibold text-sm print:text-xs text-white print:text-black">
                     {item.title}
                   </div>
-                  <div className="text-sm text-neutral-400 print:text-neutral-700">
+                  <div className="text-sm print:text-xs text-neutral-400 print:text-neutral-700">
                     {item.description}
                   </div>
                 </div>
