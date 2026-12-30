@@ -1,12 +1,13 @@
 import React from "react";
-import { ArrowUpRight, GitFork, Star, Code2, Users, BookMarked } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, GitFork, Star, BookMarked } from "lucide-react";
 import { portfolioData } from "../../data/portfolio";
 import { GithubIcon } from "../ui/SocialIcons";
 
 interface GitHubUser {
+  avatar_url: string;
+  name: string | null;
   public_repos: number;
-  followers: number;
-  following: number;
   html_url: string;
 }
 
@@ -54,6 +55,7 @@ async function fetchGitHubData(): Promise<{
 
 export const GitHubActivity = async () => {
   const { user, repos } = await fetchGitHubData();
+  const avatarUrl = user?.avatar_url || "https://github.com/darkvex-x.png";
 
   return (
     <section
@@ -85,10 +87,39 @@ export const GitHubActivity = async () => {
         </a>
       </div>
 
-      {/* Stats row */}
-      <div className="grid grid-cols-3 gap-4 mb-8">
+      {/* Profile avatar + Public Repos row */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+        <a
+          href={portfolioData.personal.github}
+          target="_blank"
+          rel="noreferrer"
+          className="group sm:col-span-2 p-4 sm:p-5 rounded-2xl bg-neutral-900/30 border border-neutral-800/80 hover:border-accent/40 hover:bg-neutral-900/50 transition-all flex items-center justify-between gap-4"
+        >
+          <div className="flex items-center gap-4 min-w-0">
+            <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-accent/40 shrink-0 bg-neutral-950 shadow-[0_0_20px_rgba(0,255,204,0.12)]">
+              <Image
+                src={avatarUrl}
+                alt={`${portfolioData.personal.name} GitHub profile`}
+                fill
+                unoptimized
+                sizes="64px"
+                className="object-cover"
+              />
+            </div>
+            <div className="min-w-0">
+              <div className="text-lg sm:text-xl font-bold text-white group-hover:text-accent transition-colors truncate">
+                {user?.name || portfolioData.personal.name}
+              </div>
+              <div className="text-xs sm:text-sm font-mono text-neutral-400 truncate">
+                @darkvex-x
+              </div>
+            </div>
+          </div>
+          <ArrowUpRight className="w-5 h-5 text-neutral-500 group-hover:text-accent shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </a>
+
         <div className="p-4 sm:p-5 rounded-2xl bg-neutral-900/30 border border-neutral-800/80 flex items-center gap-3">
-          <div className="hidden sm:flex w-10 h-10 rounded-xl bg-accent-surface border border-accent-border items-center justify-center text-accent shrink-0">
+          <div className="flex w-10 h-10 rounded-xl bg-accent-surface border border-accent-border items-center justify-center text-accent shrink-0">
             <BookMarked className="w-4 h-4" />
           </div>
           <div>
@@ -96,28 +127,6 @@ export const GitHubActivity = async () => {
               {user ? user.public_repos : "—"}
             </div>
             <div className="text-xs text-neutral-400">Public Repos</div>
-          </div>
-        </div>
-        <div className="p-4 sm:p-5 rounded-2xl bg-neutral-900/30 border border-neutral-800/80 flex items-center gap-3">
-          <div className="hidden sm:flex w-10 h-10 rounded-xl bg-accent-surface border border-accent-border items-center justify-center text-accent shrink-0">
-            <Users className="w-4 h-4" />
-          </div>
-          <div>
-            <div className="text-2xl font-bold text-white tabular-nums">
-              {user ? user.followers : "—"}
-            </div>
-            <div className="text-xs text-neutral-400">Followers</div>
-          </div>
-        </div>
-        <div className="p-4 sm:p-5 rounded-2xl bg-neutral-900/30 border border-neutral-800/80 flex items-center gap-3">
-          <div className="hidden sm:flex w-10 h-10 rounded-xl bg-accent-surface border border-accent-border items-center justify-center text-accent shrink-0">
-            <Code2 className="w-4 h-4" />
-          </div>
-          <div>
-            <div className="text-2xl font-bold text-white tabular-nums">
-              {user ? user.following : "—"}
-            </div>
-            <div className="text-xs text-neutral-400">Following</div>
           </div>
         </div>
       </div>
